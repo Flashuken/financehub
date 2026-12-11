@@ -112,6 +112,18 @@ button,select,input{background:#fffdf370;border-color:#3448a1;border-radius:7px 
 </style>
 </head>
 <body>
+<details id="syncPanel" class="panel" style="margin:12px auto;max-width:900px">
+<summary>Sincronización · <span role="status" aria-live="polite">Comprobando sesión…</span></summary>
+<div data-offline>
+<label>Correo <input id="syncEmail" type="email" required autocomplete="email"></label>
+<button id="syncSend" type="button">Enviar enlace de acceso</button>
+</div>
+<div data-online hidden>
+<button id="syncUpload" type="button">Crear copia en la nube</button>
+<button id="syncDownload" type="button">Cargar copia de la nube</button>
+<button id="syncLogout" type="button">Cerrar sesión de sincronización</button>
+</div>
+</details>
 <section id="privateSetup" class="panel" style="max-width:560px;margin:12vh auto;padding:24px">
 <h1>FinanceHub</h1>
 <p>Selecciona tu fichero privado de datos para abrir el dashboard en este dispositivo.</p>
@@ -2918,25 +2930,157 @@ function validProfile(source) {
     source.forecastMonths.length && source.mortgages.length && source.mortgageDates?.firstMonth &&
     source.movements.some(row=>row[3]==='Real' && source.balances?.[row[1]]);
 }
-function loadPrivateProfile(raw) {
+function loadPrivateProfile(raw, importBackup=false) {
   const profile=JSON.parse(raw);
   if(!validProfile(profile)) throw Error('Selecciona el fichero de datos privados de FinanceHub.');
-  localStorage.setItem(profileKey,raw);
+  const {backup,...base}=profile;
+  if(importBackup && backup) {
+    const key='financehub-beta02:e2aca059a3c69662';
+    if(backup.format!=='FinanceHub'||backup.version!==1||backup.workbook!==key||
+      !Array.isArray(backup.plans)||!Array.isArray(backup.forecastMonths)||!backup.forecastMonths.length||
+      !backup.ledger?.banks||!['entries','statements','rules','catalog','visaMatches'].every(name=>Array.isArray(backup.ledger[name]))) {
+      throw Error('La copia incluida no es compatible con FinanceHub.');
+    }
+    if(localStorage.getItem(key)||localStorage.getItem(key+':imports')) {
+      if(!window.confirm('¿Cargar la copia incluida y sustituir los cambios guardados en este navegador?')) return;
+    }
+    localStorage.setItem(key,JSON.stringify(backup));
+    localStorage.setItem(key+':imports',JSON.stringify(backup.ledger));
+    if(Array.isArray(backup.financeScenarios))
+      localStorage.setItem(key+':mortgage-scenarios',JSON.stringify(backup.financeScenarios));
+  }
+  localStorage.setItem(profileKey,JSON.stringify(base));
   document.getElementById('privateDashboard').hidden=false;
-  try { startFinanceHub(profile); }
+  try { startFinanceHub(base); }
   catch(error) { document.getElementById('privateDashboard').hidden=true; throw error; }
   document.getElementById('privateSetup').hidden=true;
 }
 document.getElementById('privateFile').onchange=async event=>{
   const file=event.target.files[0];
   if(!file) return;
-  try { loadPrivateProfile(await file.text()); }
+  try { loadPrivateProfile(await file.text(),true); }
   catch(error) { privateStatus.textContent=error.message; event.target.value=''; }
 };
 try {
   const stored=localStorage.getItem(profileKey);
   if(stored) loadPrivateProfile(stored);
 } catch(error) { privateStatus.textContent=error.message; }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+  const panel = document.querySelector('#syncPanel');
+  const status = panel.querySelector('[role=status]');
+  const report = message => { status.textContent = message; };
+  if (!window.supabase) {
+    report('Sincronización no disponible. Puedes seguir usando FinanceHub en local.');
+    return;
+  }
+  const client = window.supabase.createClient('https://godbmmvnyrhrfcetuklm.supabase.co',
+    'sb_publishable_SzRmiVOyYlimcHMq_8Korg_CYZVeBuE',
+    {auth:{storageKey:'financehub:auth:v1'}});
+  const baseKey = 'financehub-beta02:e2aca059a3c69662';
+  const keys = [profileKey, baseKey, baseKey+':imports', baseKey+':mortgage-scenarios'];
+  const bindingKey = 'financehub:sync-binding:v1';
+  const readLocal = () => keys.map(key => localStorage.getItem(key));
+  const signature = async values => {
+    const bytes = new TextEncoder().encode(JSON.stringify(values));
+    const hash = await crypto.subtle.digest('SHA-256',bytes);
+    return Array.from(new Uint8Array(hash), byte=>byte.toString(16).padStart(2,'0')).join('');
+  };
+  const getBinding = () => JSON.parse(localStorage.getItem(bindingKey)||'null');
+  const storeBinding = (owner, revision, hash) =>
+    localStorage.setItem(bindingKey,JSON.stringify({owner,revision,hash}));
+  const query = owner => client.from('financehub_sync').select('revision,snapshot').eq('owner',owner).maybeSingle();
+  const validSnapshot = values => Array.isArray(values) && values.length===keys.length &&
+    values.every(value=>value===null||typeof value==='string') && typeof values[0]==='string' &&
+    validProfile(JSON.parse(values[0]));
+  async function applyCloud(owner, row, expectedLocal) {
+    if (!validSnapshot(row.snapshot)) throw Error('La copia de la nube no es válida.');
+    const hash = await signature(row.snapshot);
+    if (JSON.stringify(readLocal())!==JSON.stringify(expectedLocal)) return;
+    row.snapshot.forEach((value,i)=>value===null?localStorage.removeItem(keys[i]):localStorage.setItem(keys[i],value));
+    storeBinding(owner,row.revision,hash);
+    location.reload();
+  }
+  let busy = false;
+  async function run(action) {
+    if (busy) return;
+    busy = true;
+    try {
+      const {data:{session},error:sessionError} = await client.auth.getSession();
+      if (sessionError) throw sessionError;
+      panel.querySelectorAll('[data-online]').forEach(node=>node.hidden=!session);
+      panel.querySelectorAll('[data-offline]').forEach(node=>node.hidden=!!session);
+      if (!session) { report('Modo local. Inicia sesión para sincronizar.'); return; }
+      const owner = session.user.id;
+      const {data:row,error} = await query(owner);
+      if (error) throw error;
+      const local = readLocal();
+      const hash = await signature(local);
+      const binding = getBinding();
+      if (action==='download') {
+        if (!row) { report('Todavía no hay una copia en la nube.'); return; }
+        if (local[0] && !confirm('¿Sustituir los datos locales por la copia de la nube?')) return;
+        return await applyCloud(owner,row,local);
+      }
+      if (!row) {
+        if (action!=='upload') {
+          report('Cuenta conectada. Para empezar, abre tus datos en este dispositivo y pulsa Crear copia en la nube.');
+          return;
+        }
+        if (!validSnapshot(local)) { report('Carga primero tus datos privados.'); return; }
+        if (!confirm('¿Usar los datos de este dispositivo como primera copia en la nube?')) return;
+        const {error:insertError}=await client.from('financehub_sync').insert({owner,revision:1,snapshot:local});
+        if (insertError) throw insertError;
+        storeBinding(owner,1,hash);
+        report('Copia creada y sincronizada.');
+        return;
+      }
+      if (action==='upload') { report('Ya existe una copia en la nube.'); return; }
+      if (binding?.owner!==owner) {
+        if (!local[0]) return await applyCloud(owner,row,local);
+        report('Este dispositivo ya tiene datos locales. Usa Cargar copia de la nube para vincularlo.');
+        return;
+      }
+      if (row.revision!==binding.revision) {
+        if (hash===binding.hash) return await applyCloud(owner,row,local);
+        report('Hay cambios en ambos dispositivos. Guarda un respaldo local antes de elegir Cargar copia de la nube.');
+        return;
+      }
+      if (hash===binding.hash) { report('Datos sincronizados.'); return; }
+      if (!validSnapshot(local)) throw Error('Los datos locales no están disponibles.');
+      const revision=row.revision+1;
+      const {data,error:writeError}=await client.from('financehub_sync')
+        .update({revision,snapshot:local}).eq('owner',owner).eq('revision',row.revision).select('revision').maybeSingle();
+      if (writeError) throw writeError;
+      if (!data) { report('Otro dispositivo guardó cambios. Tu copia local sigue disponible.'); return; }
+      storeBinding(owner,data.revision,hash);
+      report('Datos sincronizados.');
+    } catch (error) {
+      report('No se pudo sincronizar: '+error.message);
+    } finally { busy=false; }
+  }
+  const email = panel.querySelector('#syncEmail');
+  panel.querySelector('#syncSend').onclick=async () => {
+    if (!email.reportValidity()) return;
+    try {
+      const {error}=await client.auth.signInWithOtp({email:email.value.trim(),options:{shouldCreateUser:false,emailRedirectTo:'https://flashuken.github.io/financehub/'}});
+      report(error?error.message:'Enlace enviado. Ábrelo en el navegador donde quieras usar FinanceHub.');
+    } catch(error) { report(error.message); }
+  };
+  panel.querySelector('#syncLogout').onclick=async () => {
+    const {error}=await client.auth.signOut({scope:'local'});
+    if (error) report(error.message); else await run();
+  };
+  panel.querySelector('#syncUpload').onclick=()=>run('upload');
+  panel.querySelector('#syncDownload').onclick=()=>run('download');
+  window.addEventListener('focus',()=>run());
+  window.addEventListener('online',()=>run());
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden) run();});
+  setInterval(()=>{if(!document.hidden) run();},10000);
+  run();
+})();
 </script>
 </body>
 </html>
