@@ -116,6 +116,10 @@ button,select,input{background:#fffdf370;border-color:#3448a1;border-radius:7px 
 <summary>Sincronización · <span role="status" aria-live="polite">Comprobando sesión…</span></summary>
 <div data-offline>
 <label>Correo <input id="syncEmail" type="email" required autocomplete="email"></label>
+<form id="syncPasswordForm">
+<label>Contraseña de FinanceHub <input id="syncPassword" type="password" required autocomplete="current-password"></label>
+<button type="submit">Entrar con contraseña</button>
+</form>
 <button id="syncSend" type="button">Enviar enlace de acceso</button>
 </div>
 <div data-online hidden>
@@ -3062,6 +3066,23 @@ try {
     } finally { busy=false; }
   }
   const email = panel.querySelector('#syncEmail');
+  const passwordForm = panel.querySelector('#syncPasswordForm');
+  const password = panel.querySelector('#syncPassword');
+  passwordForm.onsubmit=async event=>{
+    event.preventDefault();
+    if (!email.reportValidity()) return;
+    const submit=passwordForm.querySelector('button');
+    if (submit.disabled) return;
+    submit.disabled=true;
+    report('Iniciando sesión…');
+    try {
+      const {error}=await client.auth.signInWithPassword({email:email.value.trim(),password:password.value});
+      if (error) {report('No se pudo iniciar sesión: '+error.message);return;}
+      password.value='';
+      await run();
+    } catch (error) { report('No se pudo iniciar sesión: '+error.message); }
+    finally { submit.disabled=false; }
+  };
   panel.querySelector('#syncSend').onclick=async () => {
     if (!email.reportValidity()) return;
     try {
