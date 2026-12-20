@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>FinanceHub · Beta 09.6 · Financiación</title>
+<title>FinanceHub · Beta 09.7 · Financiación</title>
 <style>
 :root{--ink:#172942;--muted:#51657a;--line:#dce5ec;--teal:#007d71;--blue:#2468c6;--bg:#f4f7fa}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,sans-serif}main{max-width:1280px;margin:auto;padding:28px}header,.toolbar,.cardhead{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}header{margin-bottom:25px}.brand{margin:0;font-size:26px;letter-spacing:-.05em}small,.muted,label{color:var(--muted)}h1{font-size:clamp(32px,5vw,47px);margin:14px 0;letter-spacing:-.055em}h2{font-size:19px;margin:0 0 8px}button,select,input{font:inherit;color:inherit;background:white;border:1px solid var(--line);border-radius:9px;padding:9px 12px}button{cursor:pointer}button:hover{border-color:var(--teal)}button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}:focus-visible{outline:3px solid #2998d8;outline-offset:2px}label{display:inline-grid;gap:4px;font-size:13px}.accounts,.period{display:flex;gap:6px;flex-wrap:wrap;align-items:end}.toolbar{margin-bottom:16px}.panel,.kpi{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;min-width:0}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}.kpi:first-child{background:#e7f5f1}.kpi strong{display:block;margin:5px 0;font-size:clamp(20px,3.5vw,34px);letter-spacing:-.05em}.up{color:#00705b}.down{color:#a63741}.grid{display:grid;grid-template-columns:1.38fr 1fr;gap:12px}.full{grid-column:1/-1}.chart{width:100%;height:230px;display:block}.legend{display:flex;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:13px}.key{display:inline-block;width:17px;height:3px;vertical-align:middle;margin-right:4px;background:var(--color)}.forecast{border-top:2px dashed #647689}.bars{display:grid;gap:6px;margin-top:10px}.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;text-align:left;width:100%;font-size:14px}.bar i{grid-column:1/-1;height:5px;border-radius:5px;background:var(--teal)}.balanceRow{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 0}.tablewrap{overflow:auto;max-height:410px;margin-top:10px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line)}th{background:#f2f6fa;position:sticky;top:0}td:last-child,th:last-child{text-align:right;white-space:nowrap}td:first-child{white-space:nowrap}details{margin:12px 0}summary{cursor:pointer;color:#38526b}.filters{display:flex;flex-wrap:wrap;gap:7px;align-items:center}footer{margin-top:16px;color:var(--muted);font-size:13px}
@@ -36,7 +36,14 @@
 #editorFields input[type=checkbox]{width:auto;justify-self:start;grid-column:2;grid-row:1}
 .planSchedule{display:grid;gap:8px;margin-top:12px}.planCheck{display:flex;align-items:center;gap:6px;align-self:end;min-height:36px}
 #deletePlan{color:#a52d3a;border-color:#e4c6cb}
-#categoryAverage{font-size:13px;color:#1d5ea5;font-weight:650;margin:4px 0}
+#categoryAverage{font-size:13px;font-weight:700;margin:4px 0}
+#categoryAverage span{display:inline-flex;align-items:center;gap:7px;margin:0 12px 4px 0}
+#categoryAverage i{width:24px;border-top:2px solid currentColor}
+#categoryAverage .averageReal{color:#007d71}
+#categoryAverage .averageForecast{color:#8055b4}
+#categoryAverage .averageForecast i{border-top-style:dashed}
+:root[data-theme=dark] #categoryAverage .averageReal{color:#50ded4}
+:root[data-theme=dark] #categoryAverage .averageForecast{color:#c3a7ff}
 #editPlans .planItem-0{--row-tint:#f0faf5;--row-ink:#125b40}
 #editPlans .planItem-1{--row-tint:#fff3f3;--row-ink:#8b3033}
 #editPlans .planItem-2,#editPlans .visaPlan{--row-tint:#eef5ff;--row-ink:#1b4f89}
@@ -61,7 +68,17 @@
 @media(max-width:730px){#dashboard .dashboardGrid{grid-template-columns:minmax(0,1fr)}}
 
  
-.financeLoans {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.financeLoans {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#newFinanceForm{display:grid;gap:8px}
+.financeSummary{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:7px;margin:9px 0}
+.financeSummary button{text-align:left;display:grid;gap:4px;padding:8px;align-content:start}
+.financeSummary button[aria-pressed=true]{background:var(--selection-bg);color:#fff;border-color:var(--selection-bg)}
+.financeSummary button[aria-pressed=true] small{color:#fff}
+.financeSummary strong{font-size:clamp(15px,2vw,20px)}
+#financeComparison tr[data-selected=true]{outline:1px solid var(--teal);outline-offset:-1px}
+#financeLoanActions{margin:8px 0}
+#financeLegend .key,#financeBreakdownLegend .key{background:var(--color)}
+@media(max-width:520px){.financeLoans{grid-template-columns:1fr}}
 .financeLoans .balanceCard {display:block}
 .financeLoans small {display:block}
 .financeGrid {display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,2fr);gap:12px}
@@ -109,6 +126,26 @@ button,select,input{background:#fffdf370;border-color:#3448a1;border-radius:7px 
 :root[data-theme=dark] #editPlans td:first-child {background:var(--surface)}
 :root[data-theme=dark] #editPlans th:first-child {background:var(--surface)}
 :root[data-theme=dark] #editPlans :is(.planItem-0,.planItem-1,.planItem-2,.visaPlan) .planEdit {color:var(--row-ink)}
+
+:root {--selection-bg:var(--teal);--timeline-rail:#dbe5eb;--timeline-accent:var(--teal)}
+:root[data-theme=notebook] {--selection-bg:#263d9e;--timeline-accent:#263d9e}
+:root[data-theme=dark] {--timeline-rail:#365570;--timeline-accent:#77d1d9}
+:is(#categories,#donutLegend) button[aria-pressed=true],
+.planTimeline .seriesOptions button[aria-pressed=true],
+#timelinePeriods button[aria-pressed=true] {
+  background:var(--selection-bg);color:#fff;border-color:var(--selection-bg)
+}
+:is(#categories,#donutLegend) button[aria-pressed=true] .financeIcon {color:#fff}
+#categories .bar[aria-pressed=true] i {background-color:#ffffffb8}
+#timelinePeriods button[data-partial=true] {color:var(--selection-bg);border-color:var(--selection-bg)}
+:root[data-theme=dark] #timelinePeriods button[data-partial=true] {color:#123849}
+.dashboardRail {background-color:var(--timeline-rail)}
+.dashboardRail>div {background-color:var(--timeline-accent)}
+.dashboardTimeline .dashboardSlider input[type=range] {background:transparent}
+.dashboardSlider input::-webkit-slider-thumb {border-color:var(--timeline-accent)}
+.dashboardSlider input::-moz-range-thumb {border-color:var(--timeline-accent)}
+#dashboardPeriod {color:var(--ink)}
+main input[type=checkbox] {accent-color:var(--selection-bg)}
 </style>
 </head>
 <body>
@@ -135,15 +172,16 @@ button,select,input{background:#fffdf370;border-color:#3448a1;border-radius:7px 
 <p id="privateStatus" role="status"></p>
 </section>
 <main hidden id="privateDashboard">
-<header><p class="brand"><span style="color:var(--teal)">▥</span> <strong>FinanceHub</strong></p><small>Beta 09.6 · Datos del Excel</small></header>
+<header><p class="brand"><span style="color:var(--teal)">▥</span> <strong>FinanceHub</strong></p><small>Beta 09.7 · Datos del Excel</small></header>
 <nav class="accounts" aria-label="Secciones"><button id="navDashboard" aria-pressed="true">Resumen</button><button id="navPlan" aria-pressed="false">Planificación</button><button type="button" id="navFinance" aria-pressed="false">Financiación</button><button id="navImport">Importar extractos</button><button id="exportBackup">Guardar una copia</button><button id="restoreBackup">Restaurar copia</button><input id="backupFile" type="file" accept=".json" hidden><button type="button" id="openThemeSettings">⚙ Configuración</button></nav><p id="backupStatus" role="status"></p><section id="financing" hidden>
 <h1>Financiación</h1>
 <div id="financeLoans" class="financeLoans" role="group" aria-label="Seleccionar hipoteca"></div>
 <p class="muted" id="financeTerms"></p>
 <div class="financeGrid">
 <section class="panel">
+<div id="existingFinanceFields">
 <h2>Simular cambios</h2>
-<p class="muted">Estimación mensual por cuota constante. La amortización se aplica después de la cuota del mes. Si hay una revisión posterior del TIN, la cuota se recalcula con el vencimiento contractual como referencia.</p>
+<p class="muted">La amortización anticipada se aplica después de la cuota del mes. Si cambia el TIN, se recalcula la cuota.</p>
 <form id="financeForm">
 <label>Amortización anticipada (€)<input name="extra" type="number" min="0" max="270000" step="0.01" value="0" required></label>
 <label>Mes de amortización<input name="extraMonth" type="month" required></label>
@@ -152,18 +190,39 @@ button,select,input{background:#fffdf370;border-color:#3448a1;border-radius:7px 
 <label>Primer recibo con el nuevo TIN<input name="rateMonth" type="month" required></label>
 <button>Comparar</button>
 </form>
+</div>
+<div id="newFinanceFields" hidden>
+<h2>Nueva simulación</h2>
+<form id="newFinanceForm">
+<label>Nombre<input name="description" maxlength="100" required placeholder="Nombre del préstamo"></label>
+<label>Importe (€)<input name="principal" type="number" min="1" max="10000000" step="0.01" required></label>
+<label>Plazo (años)<input name="years" type="number" min="1" max="50" step="1" required></label>
+<label>TIN anual (%)<input name="rate" type="number" min="0" max="30" step="0.01" required></label>
+<label>Primera cuota<input name="firstMonth" type="month" required></label>
+<button>Calcular</button>
+</form>
+</div>
 <p id="financeStatus" role="status"></p>
-<button type="button" id="saveFinanceScenario" disabled>Guardar escenario</button>
-<label>Escenarios guardados<select id="financeSaved"></select></label>
+<div id="financeLoanActions" class="seriesOptions">
+<button type="button" id="discardFinance">Descartar</button>
+<button type="button" id="saveFinanceScenario" disabled>Guardar simulación</button>
+<button type="button" id="validateFinance" disabled>Validar cambios</button>
+</div>
+<label>Simulaciones guardadas<select id="financeSaved"></select></label>
 </section>
 <section class="panel">
 <h2>Comparativa</h2>
-<div class="tablewrap"><table>
+<div id="financeSummary" class="financeSummary"></div>
+<details id="financeComparisonDetails"><summary>Ver importes y vencimientos</summary><div class="tablewrap"><table>
 <thead><tr><th>Escenario</th><th>Primera cuota</th><th>Cuota tras el último cambio</th><th>Vencimiento</th><th>Intereses pendientes</th><th>Ahorro neto</th></tr></thead>
-<tbody id="financeComparison"></tbody></table></div>
+<tbody id="financeComparison"></tbody></table></div></details>
 <h3>Capital pendiente</h3>
 <div class="chartbox"><canvas id="financeChart" class="chart" aria-label="Evolución del capital pendiente"></canvas></div>
 <div id="financeLegend" class="legend"></div>
+<h3>Cuota ordinaria por escenario</h3>
+<label>Mes<select id="financeBreakdownMonth"></select></label>
+<div class="chartbox"><canvas id="financeBreakdown" class="chart" aria-label="Capital e intereses de la cuota ordinaria"></canvas></div>
+<div id="financeBreakdownLegend" class="legend"></div>
 </section>
 </div>
 <section class="panel financeSchedule">
@@ -172,8 +231,9 @@ button,select,input{background:#fffdf370;border-color:#3448a1;border-radius:7px 
 <label>Año<select id="financeYear"></select></label></div>
 <p id="financeImpact"></p>
 <div class="tablewrap"><table><thead><tr><th>Mes</th><th>Cuota</th><th>Capital</th><th>Intereses</th><th>Anticipo</th><th>Comisión</th><th>Saldo pendiente</th></tr></thead><tbody id="financeRows"></tbody></table></div>
-<div class="seriesOptions"><label>Concepto de Planificación<select id="financePlan"></select></label>
-<button type="button" id="applyFinancePlan">Aplicar a planificación</button></div>
+<div class="seriesOptions"><label id="financePlanExisting">Concepto de Planificación<select id="financePlan"></select></label>
+<label id="financePlanNew" hidden>Cuenta<select id="financeAccount"></select></label>
+<button type="button" id="applyFinancePlan">Exportar a planificación</button></div>
 <p id="financeApplyStatus" role="status"></p>
 </section>
 </section>
@@ -260,7 +320,7 @@ button,select,input{background:#fffdf370;border-color:#3448a1;border-radius:7px 
 <label for="coverageMax">Máximo del eje (meses)</label>
 <button type="button" id="coverageLess" aria-label="Reducir el máximo del eje">−</button>
 <input id="coverageMax" type="number" min="1" step="1" style="width:72px" aria-label="Máximo del eje en meses">
-<button type="button" id="coverageMore" aria-label="Aumentar el máximo del eje">+</button></div><small id="coverageScaleNote"></small></div><div class="chartbox"><canvas id="coverage" class="chart" role="img" aria-label="Cobertura en meses"></canvas></div><div class="legend"><span>🔴 Menos de 3</span><span>🟠 De 3 a 6</span><span>🟢 Más de 6 meses</span></div></section>
+<button type="button" id="coverageMore" aria-label="Aumentar el máximo del eje">+</button></div><small id="coverageScaleNote"></small></div><div class="chartbox"><canvas id="coverage" class="chart" role="img" aria-label="Cobertura en meses"></canvas></div><div class="legend"><span>🔴 Menos de 3</span><span>🟠 De 3 a 6</span><span>🟢 Más de 6 meses</span></div><div id="coverageBands" class="legend"><span>🔴 Menos de 1</span><span>🟠 De 1 a 3</span><span>🟡 Más de 3 a 6</span><span>🟢 Más de 6 meses</span></div></section>
 <section class="panel"><h2 data-icon="bars">Resultado por periodo</h2><div class="seriesOptions" aria-label="Vista del gráfico"><button id="flowView" type="button" aria-pressed="true">Ingresos y gastos</button><button id="netView" type="button" aria-pressed="false">Saldos</button><label><input type="checkbox" id="flowReal" checked> Real</label><label><input type="checkbox" id="flowForecast" checked> Previsto</label></div><p id="flowSubtitle" class="muted"></p><div class="chartbox"><canvas id="columns" class="chart" role="img" aria-label="Ingresos y gastos por mes"></canvas></div><div id="flowLegend" class="legend"></div></section>
 <section id="categoryPanel" class="panel"><div class="cardhead"><h2 data-icon="pie" id="categoryTitle">Gasto por categoría</h2><div class="seriesOptions" role="group" aria-label="Tipo de movimiento por categoría"><button type="button" id="categoryExpenses" aria-pressed="true">Gastos</button><button type="button" id="categoryIncome" aria-pressed="false">Ingresos</button><button type="button" id="clearCategory" hidden>Ver categorías</button></div></div><div class="seriesOptions" role="group" aria-label="Origen de los movimientos por categoría"><button type="button" id="categoryReal" aria-pressed="true">Reales</button><button type="button" id="categoryPlan" aria-pressed="false">Previstos</button></div><div id="categories" class="bars"></div></section>
 <section id="categoryCharts" class="panel" hidden>
@@ -417,7 +477,19 @@ function sums(rows) {
   }
   return {income,spending,result:income-spending};
 }
-function chart(id, labels, series, columns = false, coverageLimit = null, reference = null) {
+function moneyAxisStep(span, target) {
+  const ideal=span/target;
+  const thousands=ideal/100000;
+  const magnitude=10**Math.max(0,Math.floor(Math.log10(Math.max(1,thousands))));
+  return [10000,50000,...[1,2,5,10].map(step=>step*magnitude*100000)].find(step=>step>=ideal);
+}
+function coverageBand(months) {
+  if(months>6) return 3;
+  if(months>3) return 2;
+  if(months>=1) return 1;
+  return 0;
+}
+function chart(id, labels, series, columns = false, coverageLimit = null, references = [], stacked = false) {
   const theme = document.documentElement.dataset.theme;
   const pen = theme === 'notebook';
   const dark = theme === 'dark';
@@ -438,7 +510,7 @@ function chart(id, labels, series, columns = false, coverageLimit = null, refere
   const values = series.flatMap(item => item.values).filter(Number.isFinite);
   const parent = canvas.parentElement;
   const coverage = coverageLimit !== null;
-  const display = coverage ? value=>value.toFixed(1).replace('.',',')+' meses' : formatMoney;
+  const display = coverage ? value=>(Math.trunc(value*10)/10).toFixed(1).replace('.',',')+' meses' : formatMoney;
   let tooltip = parent.querySelector('.tooltip');
   if(!tooltip) {
     tooltip = element('div',undefined,'tooltip');
@@ -451,17 +523,38 @@ function chart(id, labels, series, columns = false, coverageLimit = null, refere
       element('div',item.name+' · '+(item.tooltip?item.tooltip(index):display(item.values[index]))));
     tooltip.hidden = false;
   };
-  if(reference) values.push(reference.value);
-  const lo = coverage ? 0 : Math.min(0,...values);
-  const hi = coverage ? coverageLimit : Math.max(1,...values);
-  const left = width < 420 ? 55 : 64;
-  const bottom = height-27;
+  const starts=columns&&stacked ? labels.map((_,index)=>{
+    let offset=0;
+    return series.map(item=>{
+      const start=offset;
+      offset+=item.values[index]??0;
+      return start;
+    });
+  }) : null;
+  if(stacked) values.push(...labels.map((_,i)=>series.reduce((sum,item)=>sum+(item.values[i]??0),0)));
+  values.push(...references.map(item=>item.value));
+  const min=Math.min(0,...values);
+  const max=Math.max(1,...values);
+  const target=Math.max(3,Math.min(6,Math.floor((height-40)/34)));
+  const axisStep=coverage ? Math.max(1,Math.ceil(coverageLimit/target)) : moneyAxisStep(max-min,target);
+  const lo=coverage ? 0 : Math.floor(min/axisStep)*axisStep;
+  const hi=coverage ? coverageLimit : Math.ceil(max/axisStep)*axisStep;
+  const ticks=Array.from({length:Math.floor((hi-lo)/axisStep)+1},(_,i)=>lo+i*axisStep);
+  if(coverage && hi-ticks.at(-1)>=axisStep/2) ticks.push(hi);
+  const fontFamily=pen ? "'Segoe Print', 'Comic Sans MS', cursive" : 'system-ui, sans-serif';
+  c.font='700 '+(width<480?12:13)+'px '+fontFamily;
+  const left=Math.max(40,Math.ceil(Math.max(...ticks.map(value=>c.measureText(coverage?String(value):formatAxis(value)).width)))+11);
+  const bottom = height-30;
   const plotWidth = width-left-20;
   const y = value => bottom - (bottom-15)*((coverage ? Math.max(lo,Math.min(hi,value)) : value)-lo)/(hi-lo);
   const step = plotWidth/labels.length;
   const x = index => left+step*(index+.5);
   const barGroups = columns ? labels.map((_,index)=>series.filter(item=>Number.isFinite(item.values[index]))) : [];
   const barBounds = (item,index)=>{
+    if(stacked) {
+      const bar=Math.min(step*.68,46);
+      return [x(index)-bar/2,bar];
+    }
     const group = barGroups[index];
     const bar = Math.min(step*.68/group.length,38);
     return [x(index)+(group.indexOf(item)-group.length/2)*bar,Math.max(1,bar-1)];
@@ -481,7 +574,8 @@ function chart(id, labels, series, columns = false, coverageLimit = null, refere
         let gap;
         if(columns) {
           const [start,barWidth] = barBounds(item,index);
-          if(px<start||px>start+barWidth||py<Math.min(y(0),level)||py>Math.max(y(0),level)) continue;
+          const base=starts ? starts[index][series.indexOf(item)] : 0;
+          if(px<start||px>start+barWidth||py<Math.min(y(base),y(base+value))||py>Math.max(y(base),y(base+value))) continue;
           gap = 0;
         } else {
           const otherIndex = index+Math.sign(px-x(index));
@@ -517,19 +611,19 @@ function chart(id, labels, series, columns = false, coverageLimit = null, refere
     else focusedMonth = Math.max(0,Math.min(labels.length-1,focusedMonth+(event.key==='ArrowRight'?1:-1)));
     showFocused();
   };
+  const coverageColors=dark?['#ff9ea9','#ffa76b','#ffe077','#6ede9f']:['#b83042','#a64c0c','#896400','#147745'];
   if(coverage) {
-    for(const [low,high,color] of [[lo,3,'#fce1e3'],[3,6,'#fff0cc'],[6,hi,'#def3e9']]) {
-      if(high<=low||hi<=low) continue;
-      c.fillStyle = dark ? '#17334b' : color;
-      c.fillRect(left,y(high),plotWidth+12,y(low)-y(high));
-    }
+    const bands=dark?['#362331','#362b29','#343027','#1d3432']:['#fce1e3','#fdebdc','#fff3ce','#def3e9'];
+    [0,1,3,6].forEach((lower,i)=>{
+      const upper=Math.min(hi,[1,3,6,hi][i]);
+      if(upper<=lower) return;
+      c.fillStyle=bands[i];
+      c.fillRect(left,y(upper),plotWidth+12,y(lower)-y(upper));
+    });
   }
-  c.font = "12px 'Segoe Print', 'Comic Sans MS', cursive";
   c.fillStyle = ink;
   c.textAlign = 'right';
-  const divisions = coverage && hi===10 ? 5 : 4;
-  for(let i=0;i<=divisions;i++) {
-    const value = lo+(hi-lo)*i/divisions;
+  for(const value of ticks) {
     c.strokeStyle = dark ? '#395875' : '#a9b8dc88';
     c.beginPath(); c.moveTo(left,y(value)); c.lineTo(width-8,y(value)); c.stroke();
     c.fillText((coverage?String(Number(value.toFixed(2))).replace('.',','):formatAxis(value)),left-5,y(value)+3);
@@ -539,7 +633,8 @@ function chart(id, labels, series, columns = false, coverageLimit = null, refere
     c.beginPath(); c.moveTo(left,y(0)); c.lineTo(width-8,y(0)); c.stroke();
   }
   c.textAlign = 'center';
-  const every = Math.max(1,Math.ceil(labels.length/Math.max(2,Math.floor(plotWidth/57))));
+  const widestLabel=Math.max(...labels.map(label=>c.measureText(displayPeriod(label)).width));
+  const every = Math.max(1,Math.ceil((widestLabel+12)/step));
   labels.forEach((label,index) => {
     if(index % every === 0) c.fillText(displayPeriod(label),x(index),height-7);
   });
@@ -550,8 +645,9 @@ function chart(id, labels, series, columns = false, coverageLimit = null, refere
       if(!Number.isFinite(value)) return;
       if(columns) {
         const [leftEdge,barWidth] = barBounds(item,i);
-        const top = Math.min(y(0),y(value));
-        const barHeight = Math.abs(y(0)-y(value));
+        const base=starts ? starts[i][series.indexOf(item)] : 0;
+        const top = Math.min(y(base),y(base+value));
+        const barHeight = Math.abs(y(base)-y(base+value));
         const rawColor = value<0 && item.negative ? item.negative : item.color;
         const color = chartColor(rawColor);
         c.fillStyle = item.forecast ? (rawColor==='#bc414b'?(dark?'#633647':'#f7dce0'):(dark?'#23534d':'#dcefe4')) : color;
@@ -575,24 +671,40 @@ function chart(id, labels, series, columns = false, coverageLimit = null, refere
       }
       if(i && Number.isFinite(item.values[i-1])) {
         c.setLineDash(item.dashed ? [6,5] : []);
-        c.beginPath(); c.moveTo(x(i-1),y(item.values[i-1])); c.lineTo(x(i),y(value)); c.stroke();
+        const previous=item.values[i-1];
+        const fromX=x(i-1);
+        if(coverage) {
+          const points=[0,...[1,3,6].map(threshold=>(threshold-previous)/(value-previous))
+            .filter(part=>part>0&&part<1).sort((a,b)=>a-b),1];
+          for(let index=1;index<points.length;index++) {
+            const start=points[index-1],end=points[index];
+            c.strokeStyle=coverageColors[coverageBand(previous+(value-previous)*(start+end)/2)];
+            c.lineDashOffset=-start*Math.hypot(step,y(value)-y(previous));
+            c.beginPath();
+            c.moveTo(fromX+start*step,y(previous+(value-previous)*start));
+            c.lineTo(fromX+end*step,y(previous+(value-previous)*end));
+            c.stroke();
+          }
+          c.lineDashOffset=0;
+        } else {
+          c.beginPath(); c.moveTo(fromX,y(previous)); c.lineTo(x(i),y(value)); c.stroke();
+        }
+        c.setLineDash([]);
       }
-      if(labels.length < 20) {
+      if(coverage || labels.length < 20 || item.markers?.has(i)) {
+        if(coverage) c.fillStyle=c.strokeStyle=coverageColors[coverageBand(value)];
         c.beginPath(); c.arc(x(i),y(value),3,0,2*Math.PI); if(pen) { c.save(); c.fillStyle="#faf8ef"; c.fill(); c.lineWidth=1.6; c.stroke(); c.restore(); } else c.fill();
       }
     });
   }
-  if(reference) {
-    const level = y(reference.value);
-    c.strokeStyle = c.fillStyle = chartColor('#2468c6');
-    c.lineWidth = 1.5;
-    c.setLineDash([6,4]);
-    c.beginPath(); c.moveTo(left,level); c.lineTo(width-8,level); c.stroke();
-    c.setLineDash([]);
-    c.textAlign = 'right';
-    c.font = "600 12px 'Segoe Print', 'Comic Sans MS', cursive";
-    c.fillText(reference.label,width-9,Math.max(11,level-5));
+  for(const {value,from,to,color,dashed} of references) {
+    const level=y(value);
+    c.strokeStyle=chartColor(color);
+    c.lineWidth=2;
+    c.setLineDash(dashed?[7,5]:[]);
+    c.beginPath(); c.moveTo(left+from*step,level); c.lineTo(left+to*step,level); c.stroke();
   }
+  c.setLineDash([]);
 }
 function renderPeriodResult(periods) {
   const scoped = source.movements.filter(row=>resultAccount==='Global'||row[2]===resultAccount);
@@ -1021,6 +1133,7 @@ function renderBalance(periods) {
     points.some(point=>point>limit)?'Los puntos por encima de '+limit+' meses muestran su valor al señalarlos.':''
   ].filter(Boolean).join(' ');
   if(labels.length) chart('coverage',labels,coverageSeries,false,limit);
+  byId('coverageBands').hidden=!labels.length;
   const canvas = byId('line');
   canvas.hidden = !labels.length;
   canvas.parentElement.querySelector('.tooltip')?.setAttribute('hidden','');
@@ -1101,22 +1214,32 @@ function renderCategoryCharts(rows,ranked,total,monthsSelected) {
       const included = period.months.filter(month=>available.has(month));
       return included.length?included.reduce((sum,month)=>sum+(monthTotals.get(month)||0),0):null;
     });
-    if(eligible.length) {
-      const total = eligible.reduce((sum,month)=>sum+(monthTotals.get(month)||0),0);
-      averages.push({source,monthly:total/eligible.length,grouped:total/values.filter(Number.isFinite).length});
-    }
+    if(eligible.length) averages.push({source,monthTotals});
     series.push({name:sources.size>1?sourceLabel(source):subcategory||category,color:'#007d71',forecast,values});
   }
-  const single = sources.size===1?averages[0]:null;
-  const grouped = dashboardGrouping!==0;
-  const reference = single?{value:grouped?single.grouped:single.monthly,
-    label:(grouped?'Media por periodo':'Media mensual')+' · '+formatMoney(grouped?single.grouped:single.monthly)}:null;
+  const references = averages.flatMap(({source,monthTotals})=>{
+    const real=source==='Real';
+    const included = monthsSelected.flatMap((period,index)=>period.months.flatMap((month,position)=>{
+      const samePeriod=real ? actualMonths.has(month) : month>lastActual&&forecastMonths.includes(month);
+      if(!samePeriod) return [];
+      const monthSpan=1/period.months.length;
+      return [{month,index,from:index+position*monthSpan,to:index+(position+1)*monthSpan}];
+    }));
+    if(!included.length) return [];
+    const sum=included.reduce((total,{month})=>total+(monthTotals.get(month)||0),0);
+    const periods=new Set(included.map(({index})=>index)).size;
+    return [{value:sum/periods,from:included[0].from,to:included.at(-1).to,
+      label:real?'Media real':'Media prevista',color:real?'#007d71':'#8055b4',dashed:!real}];
+  });
   const average = byId('categoryAverage');
-  average.hidden = !averages.length||(!grouped&&sources.size===1);
-  average.textContent = averages.map(({source,monthly})=>
-    'Media mensual'+(sources.size>1?' '+sourceLabel(source).toLowerCase():'')+' · '+formatMoney(monthly)).join(' / ');
-  byId('categoryBars').setAttribute('aria-label',evolution+(averages.length?'. '+average.textContent:''));
-  chart('categoryBars',monthsSelected,series,true,null,reference);
+  average.hidden = !references.length;
+  average.replaceChildren(...references.map(({label,value,dashed})=>{
+    const item=element('span',undefined,dashed?'averageForecast':'averageReal');
+    item.append(element('i'),label+' · '+formatMoney(value));
+    return item;
+  }));
+  byId('categoryBars').setAttribute('aria-label',evolution+(references.length?'. '+references.map(({label,value})=>label+' '+formatMoney(value)).join('. '):''));
+  chart('categoryBars',monthsSelected,series,true,null,references);
 }
 for(const id of ['showReal','showPlan','coverageMax']) byId(id).onchange = render;
 document.addEventListener('click',event=>{
@@ -2704,64 +2827,105 @@ themeChoice.onchange = () => {
 
 const mortgageData = source.mortgages;
 const mortgageFirstMonth = source.mortgageDates.firstMonth;
-for(const name of ['extraMonth','rateMonth']) {
-  const field=byId('financeForm').elements[name];
-  field.min=field.defaultValue=field.value=mortgageFirstMonth;
-}
 const financeStorageKey = storageKey + ':mortgage-scenarios';
+const financeColors = ['#3066b0','#198352','#b44f68'];
+const financeExistingForm=byId('financeForm');
+const financeNewForm=byId('newFinanceForm');
+let selectedMortgage = 0;
+let mortgageResults = [];
+let mortgageInput = null;
 let financeScenarios = [];
+const validFinanceMonth = month=>typeof month==='string'&&/^\d{4}-(0[1-9]|1[0-2])$/.test(month);
+const validFinanceRate = rate=>Number.isFinite(rate)&&rate>=0&&rate<=30;
 function validFinanceInput(input) {
   return input && Number.isSafeInteger(input.extra) && input.extra>=0 && input.extra<=27000000 &&
     Number.isFinite(input.fee) && input.fee>=0 && input.fee<=100 &&
-    (input.rate===null || (Number.isFinite(input.rate) && input.rate>=0 && input.rate<=30)) &&
-    [input.extraMonth,input.rateMonth].every(month=>typeof month==='string'&&/^\d{4}-(0[1-9]|1[0-2])$/.test(month)&&month>=mortgageFirstMonth);
+    (input.rate===null || validFinanceRate(input.rate)) &&
+    [input.extraMonth,input.rateMonth].every(month=>validFinanceMonth(month)&&month>=mortgageFirstMonth);
+}
+function validNewFinance(input) {
+  return input && typeof input.description==='string' && input.description.trim().length>0 &&
+    input.description.length<=100 && Number.isSafeInteger(input.principal) && input.principal>=100 &&
+    input.principal<=1000000000 && Number.isInteger(input.years) && input.years>=1 && input.years<=50 &&
+    validFinanceRate(input.rate) && validFinanceMonth(input.firstMonth) && Number(input.firstMonth.slice(0,4))<=9899;
 }
 function validFinanceScenario(item) {
-  return item && Number.isInteger(item.loan) && Boolean(mortgageData[item.loan]) &&
-    typeof item.name==='string' && validFinanceInput(item.input);
+  if(!item||typeof item.name!=='string') return false;
+  if(item.loan===-1) return validNewFinance(item.input);
+  return Number.isInteger(item.loan)&&Boolean(mortgageData[item.loan])&&validFinanceInput(item.input)&&
+    (item.active!==true||typeof item.reduceTerm==='boolean');
 }
 try {
   const stored = JSON.parse(localStorage.getItem(financeStorageKey));
   if(Array.isArray(stored)) financeScenarios=stored.filter(validFinanceScenario);
 } catch {}
-let selectedMortgage = 0;
-let mortgageResults = [];
-let mortgageInput = null;
-const financeColors = ['#3066b0','#198352','#b44f68'];
 function remainingMortgageMonths(from,to) {
   const [year,month]=from.split('-').map(Number);
   const [endYear,endMonth]=to.split('-').map(Number);
   return (endYear-year)*12+endMonth-month+1;
 }
+function financeMonthOffset(first,months) {
+  const [year,month]=first.split('-').map(Number);
+  const offset=month-1+months;
+  return String(year+Math.floor(offset/12)).padStart(4,'0')+'-'+String(offset%12+1).padStart(2,'0');
+}
 function mortgagePayment(balance, rate, months) {
   const monthly = rate/1200;
-  return Math.round(monthly ? balance*monthly/-Math.expm1(-months*Math.log1p(monthly)) : balance/months);
+  const theoretical=monthly ? balance*monthly/-Math.expm1(-months*Math.log1p(monthly)) : balance/months;
+  return Math.max(Math.round(balance*monthly)+1,Math.round(theoretical));
 }
-function mortgageSchedule(loan, input=null, reduceTerm=false) {
+function mortgageSchedule(loan, changes=[], first=mortgageFirstMonth) {
+  const rateChanges=new Map();
+  const extraChanges=new Map();
+  for(const change of changes) {
+    if(change.input.rate!==null) rateChanges.set(change.input.rateMonth,change.input.rate);
+    if(change.input.extra) extraChanges.set(change.input.extraMonth,change);
+  }
   let balance=loan.balance;
   let rate=loan.rate;
-  let payment=loan.payment ?? mortgagePayment(balance,rate,remainingMortgageMonths(mortgageFirstMonth,loan.maturity));
+  let payment=loan.payment ?? mortgagePayment(balance,rate,remainingMortgageMonths(first,loan.maturity));
   const rows=[];
-  for(let month=mortgageFirstMonth;balance>0&&month<=loan.maturity;month=monthAfter(month)) {
-    if(input && input.rate!==null && month===input.rateMonth) {
-      rate=input.rate;
+  for(let month=first;balance>0&&month<=loan.maturity;month=financeMonthOffset(month,1)) {
+    if(rateChanges.has(month)) {
+      rate=rateChanges.get(month);
       payment=mortgagePayment(balance,rate,remainingMortgageMonths(month,loan.maturity));
     }
     const interest=Math.round(balance*rate/1200);
-    const due=month===loan.maturity ? balance+interest : Math.min(payment,balance+interest);
+    const due=month===loan.maturity ? balance+interest : Math.min(balance+interest,payment);
+    if(due<=interest) throw Error('La cuota no cubre los intereses de '+formatMonth(month)+'.');
     const principal=due-interest;
-    if(principal<=0) throw Error('La cuota no cubre los intereses del mes.');
     balance-=principal;
-    const requested=input?.extraMonth===month ? input.extra : 0;
-    if(requested>balance) throw Error('El anticipo supera el saldo tras la cuota del mes.');
-    balance-=requested;
-    const fee=Math.round(requested*(input?.fee||0)/100);
-    rows.push({month,due,interest,principal,balance,extra:requested,fee});
-    if(requested && balance && !reduceTerm) payment=mortgagePayment(balance,rate,remainingMortgageMonths(monthAfter(month),loan.maturity));
+    const change=extraChanges.get(month);
+    const extra=change?.input.extra??0;
+    if(extra>balance) throw Error('El anticipo de '+formatMonth(month)+' supera el saldo tras la cuota ordinaria.');
+    balance-=extra;
+    const fee=Math.round(extra*(change?.input.fee??0)/100);
+    rows.push({month,due,interest,principal,balance,extra,fee});
+    if(extra && balance && !change.reduceTerm) payment=mortgagePayment(balance,rate,remainingMortgageMonths(financeMonthOffset(month,1),loan.maturity));
   }
-  if(input?.extra && !rows.some(row=>row.extra)) throw Error('El mes del anticipo debe quedar dentro del préstamo.');
-  if(input && input.rate!==null && !rows.some(row=>row.month===input.rateMonth)) throw Error('El cambio de interés debe quedar dentro del préstamo.');
+  const last=rows.at(-1)?.month;
+  if([...extraChanges.keys(),...rateChanges.keys()].some(month=>!last||month<first||month>last)) {
+    throw Error('La fecha de un cambio queda fuera del calendario del préstamo.');
+  }
   return rows;
+}
+function financeApplied() {
+  return financeScenarios.filter(item=>item.loan===selectedMortgage&&item.active===true);
+}
+function buildFinanceResults(input) {
+  if(selectedMortgage===-1) {
+    if(!input) return [];
+    const {description,principal,rate,firstMonth,years}=input;
+    const maturity=financeMonthOffset(firstMonth,years*12-1);
+    return [{name:description,rows:mortgageSchedule({balance:principal,rate,maturity},[],firstMonth)}];
+  }
+  const loan=mortgageData[selectedMortgage], applied=financeApplied();
+  const results=[{name:applied.length?'Configuración validada':'Situación actual',rows:mortgageSchedule(loan,applied)}];
+  if(input) {
+    const modes=input.extra ? [['Reducir cuota',false],['Reducir plazo',true]] : [['Nuevo tipo',false]];
+    results.push(...modes.map(([name,reduceTerm])=>({name,reduceTerm,rows:mortgageSchedule(loan,[...applied,{input,reduceTerm}])})));
+  }
+  return results;
 }
 const financeMoney = cents => formatMoney(cents);
 const financeRate = value => new Intl.NumberFormat('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2}).format(value)+' %';
@@ -2772,146 +2936,340 @@ function financeTable(id, rows) {
     return row;
   }));
 }
+function effectiveFinanceResult() {
+  return mortgageResults[Number(byId('financeSchedule').value)];
+}
 function drawMortgageChart() {
-  if(byId('financing').hidden || !mortgageResults.length) return;
-  const horizon=mortgageResults[0].rows.map(row=>row.month);
-  const periods=horizon.filter((month,index)=>index===0||index===horizon.length-1||month.endsWith('-12'));
-  chart('financeChart',periods,mortgageResults.map(({name, rows},index)=>{
-    const byMonth=new Map(rows.map(row=>[row.month,row.balance]));
-    return {name,color:financeColors[index],dashed:index===2,values:periods.map(month=>byMonth.get(month)??0)};
+  if(byId('financing').hidden||!mortgageResults.length) return;
+  const horizon=[...new Set(mortgageResults.flatMap(item=>item.rows.map(row=>row.month)))].sort();
+  chart('financeChart',horizon,mortgageResults.map(({name,rows},index)=>{
+    const byMonth=new Map(rows.map(row=>[row.month,row]));
+    const markers=new Set();
+    horizon.forEach((month,i)=>{if(byMonth.get(month)?.extra||month===rows.at(-1).month) markers.add(i);});
+    return {name,color:financeColors[index],dashed:index===2,markers,values:horizon.map(month=>byMonth.get(month)?.balance??null),
+      tooltip(i) {
+        const row=byMonth.get(horizon[i]);
+        return financeMoney(row.balance)+(row.extra?' · anticipo '+financeMoney(row.extra):'');
+      }};
   }));
+  drawFinanceBreakdown();
+}
+function drawFinanceBreakdown() {
+  const month=byId('financeBreakdownMonth').value;
+  if(!month||byId('financing').hidden) return;
+  const rows=mortgageResults.map(result=>result.rows.find(row=>row.month===month));
+  const labels=mortgageResults.map(item=>({label:selectedMortgage===-1?'Nueva financiación':item.name}));
+  chart('financeBreakdown',labels,[
+    {name:'Capital',color:'#007d71',values:rows.map(row=>row?.principal??null)},
+    {name:'Intereses',color:'#8055b4',values:rows.map(row=>row?.interest??null)}
+  ],true,null,[],true);
+}
+function financeInputIsSaved() {
+  return mortgageInput&&financeScenarios.some(item=>item.loan===selectedMortgage&&item.active!==true&&
+    Object.keys(mortgageInput).every(key=>item.input[key]===mortgageInput[key]));
+}
+function updateFinanceActions() {
+  const result=effectiveFinanceResult();
+  const option=Number(byId('financeSchedule').value);
+  byId('saveFinanceScenario').disabled=!mortgageInput;
+  byId('discardFinance').disabled=!mortgageInput;
+  byId('validateFinance').hidden=selectedMortgage===-1;
+  byId('validateFinance').disabled=!result||!mortgageInput||option===0;
+  const exportable=selectedMortgage===-1||option>0 ? financeInputIsSaved() : true;
+  byId('applyFinancePlan').disabled=!result||!exportable;
+  const status=byId('financeApplyStatus');
+  const hint='Guarda la simulación antes de exportarla.';
+  if(result&&!exportable) status.textContent=hint;
+  else if(status.textContent===hint) status.textContent='';
 }
 function updateFinanceSchedule(resetYear=false) {
-  const result=mortgageResults[Number(byId('financeSchedule').value)];
-  if(!result) return;
-  const years=[...new Set(result.rows.map(row=>row.month.slice(0,4)))];
+  const result=effectiveFinanceResult();
+  const years=result?[...new Set(result.rows.map(row=>row.month.slice(0,4)))]:[];
   const oldYear=byId('financeYear').value;
   byId('financeYear').replaceChildren(...years.map(year=>new Option(year,year)));
-  if(!resetYear && years.includes(oldYear)) byId('financeYear').value=oldYear;
-  financeTable('financeRows',result.rows.filter(row=>row.month.startsWith(byId('financeYear').value)).map(row=>
+  if(!resetYear&&years.includes(oldYear)) byId('financeYear').value=oldYear;
+  financeTable('financeRows',(result?.rows??[]).filter(row=>row.month.startsWith(byId('financeYear').value)).map(row=>
     [formatMonth(row.month),...['due','principal','interest','extra','fee','balance'].map(key=>financeMoney(row[key]))]));
-  const extra=result.rows.find(row=>row.extra);
-  byId('financeImpact').textContent=extra ?
-    'Desembolso extraordinario en '+formatMonth(extra.month)+': '+financeMoney(extra.extra+extra.fee)+' (capital y comisión), además de la cuota ordinaria.' :
-    'Cuotas previstas desde '+formatMonth(mortgageFirstMonth)+'.';
+  const extras=(result?.rows??[]).filter(row=>row.extra);
+  byId('financeImpact').textContent=extras.length ?
+    'Pagos extraordinarios: '+extras.map(row=>formatMonth(row.month)+' · '+financeMoney(row.extra+row.fee)).join(' / ') :
+    result?'Cuotas previstas desde '+formatMonth(result.rows[0].month)+'.':'';
+  Array.from(byId('financeComparison').rows).forEach((row,index)=>{
+    row.dataset.selected=String(index===Number(byId('financeSchedule').value));
+  });
+  Array.from(byId('financeSummary').children).forEach((button,index)=>{
+    button.setAttribute('aria-pressed',String(index===Number(byId('financeSchedule').value)));
+  });
+  updateFinanceActions();
+}
+function clearFinanceInput() {
+  mortgageInput=null;
+  financeExistingForm.reset();
+  financeNewForm.reset();
+  const first=lastActual>=mortgageFirstMonth?monthAfter(lastActual):mortgageFirstMonth;
+  for(const field of ['extraMonth','rateMonth']) {
+    financeExistingForm.elements[field].min=mortgageFirstMonth;
+    financeExistingForm.elements[field].value=first;
+  }
+  financeNewForm.elements.firstMonth.min=first;
+  financeNewForm.elements.firstMonth.value=first;
+  byId('financeStatus').textContent='';
+  byId('financeApplyStatus').textContent='';
 }
 function drawFinancing() {
-  const loan=mortgageData[selectedMortgage];
-  const baseline=mortgageSchedule(loan);
-  const totals=rows=>rows.reduce((sum,row)=>sum+row.interest+row.fee,0);
-  mortgageResults=[{name:'Situación base',rows:baseline}];
-  if(mortgageInput) {
-    const modes=mortgageInput.extra ? [['Reducir cuota',false],['Reducir plazo',true]] : [['Nuevo tipo',false]];
-    mortgageResults.push(...modes.map(([name,reduce])=>({name,rows:mortgageSchedule(loan,mortgageInput,reduce)})));
-  }
-  byId('financeLoans').replaceChildren(...mortgageData.map((item,index)=>{
+  const isNew=selectedMortgage===-1;
+  const oldOption=Number(byId('financeSchedule').value);
+  const resultCount=mortgageResults.length;
+  mortgageResults=buildFinanceResults(mortgageInput);
+  const previousAccount=byId('financeAccount').value;
+  const previousPlan=byId('financePlan').value;
+  byId('existingFinanceFields').hidden=isNew;
+  byId('newFinanceFields').hidden=!isNew;
+  byId('financePlanExisting').hidden=isNew;
+  byId('financePlanNew').hidden=!isNew;
+  byId('financeLoans').replaceChildren(...[...mortgageData,{name:'＋ Simular financiación'}].map((item,index)=>{
+    const loanIndex=index===mortgageData.length?-1:index;
     const control=element('button',undefined,'balanceCard');
     control.type='button';
-    control.setAttribute('aria-pressed',String(index===selectedMortgage));
-    control.append(element('span',item.name),element('strong',financeMoney(item.balance)),element('small',financeRate(item.rate)+' TIN previsto desde diciembre'));
+    control.setAttribute('aria-pressed',String(loanIndex===selectedMortgage));
+    control.append(element('span',item.name));
+    if(loanIndex===-1) control.append(element('small','Nuevo préstamo o hipoteca'));
+    else control.append(element('strong',financeMoney(item.balance)),element('small',financeRate(item.rate)+' de TIN base'));
     control.onclick=()=>{
-      selectedMortgage=index;
-      mortgageInput=null;
-      byId('financeForm').reset();
-      byId('financeForm').elements.fee.required=false;
-      byId('financeStatus').textContent='';
-      byId('financeApplyStatus').textContent='';
+      selectedMortgage=loanIndex;
+      clearFinanceInput();
       drawFinancing();
     };
     return control;
   }));
-  byId('financeTerms').textContent='Saldo a '+source.mortgageDates.balanceDate+' · Capital inicial '+financeMoney(loan.initial)+' · Apertura '+loan.opened+
+  const loan=mortgageData[selectedMortgage];
+  byId('financeTerms').textContent=isNew?'Introduce las condiciones para estimar la cuota y el coste total.':
+    'Saldo a '+source.mortgageDates.balanceDate+' · Capital inicial '+financeMoney(loan.initial)+' · Apertura '+loan.opened+
     ' · Vencimiento contractual '+formatMonth(loan.maturity)+' · Recibo '+source.mortgageDates.receiptDate+': '+financeMoney(loan.receipt)+' al '+financeRate(loan.receiptRate)+
-    ' ('+financeMoney(loan.principal)+' de capital y '+financeMoney(loan.interest)+' de intereses).'+
-    (selectedMortgage===0?' La cuota base de '+formatMonth(mortgageFirstMonth)+' está estimada al '+financeRate(loan.rate)+'.':'');
+    ' ('+financeMoney(loan.principal)+' de capital y '+financeMoney(loan.interest)+' de intereses).';
+  const baseline=mortgageResults[0]?.rows??[];
+  const totals=rows=>rows.reduce((sum,row)=>sum+row.interest+row.fee,0);
   financeTable('financeComparison',mortgageResults.map(({name,rows},index)=>{
-    const change=rows.findIndex(row=>row.extra);
-    const review=mortgageInput?.rate===null ? -1 : rows.findIndex(row=>row.month===mortgageInput?.rateMonth);
-    const lastChange=index ? Math.max(0,change+1,review) : 0;
+    const change=rows.findIndex(row=>index&&row.month===mortgageInput?.extraMonth&&mortgageInput.extra);
+    const review=rows.findIndex(row=>index&&mortgageInput?.rate!==null&&row.month===mortgageInput?.rateMonth);
+    const lastChange=Math.max(0,change+1,review);
     return [name,financeMoney(rows[0].due),rows[lastChange]?financeMoney(rows[lastChange].due):'Sin más cuotas',
       formatMonth(rows.at(-1).month),financeMoney(rows.reduce((sum,row)=>sum+row.interest,0)),index?financeMoney(totals(baseline)-totals(rows)):'—'];
   }));
   byId('financeSchedule').replaceChildren(...mortgageResults.map(({name},index)=>new Option(name,index)));
-  byId('financeSchedule').value=mortgageResults.length>1?'1':'0';
-  byId('financeLegend').replaceChildren(...mortgageResults.map(({name},index)=>{
-    const item=element('span',name);
-    item.style.color=financeColors[index];
-    return item;
+  if(mortgageResults.length) byId('financeSchedule').value=String(resultCount===mortgageResults.length&&mortgageResults[oldOption]?oldOption:(mortgageResults.length>1?1:0));
+  byId('financeSummary').replaceChildren(...mortgageResults.map(({name,rows},index)=>{
+    const card=element('button');
+    card.type='button';
+    const row=byId('financeComparison').rows[index];
+    const interest=rows.reduce((total,row)=>total+row.interest,0);
+    card.append(element('span',name),element('strong',row.cells[2].textContent+'/mes'),
+      element('small',rows.length+' cuotas · Fin '+formatMonth(rows.at(-1).month)),
+      element('small','Intereses '+financeMoney(interest)));
+    if(isNew) card.append(element('small','Total a devolver '+financeMoney(mortgageInput.principal+interest)));
+    if(index) {
+      const fewer=baseline.length-rows.length;
+      const changeMonth=mortgageInput.extra?financeMonthOffset(mortgageInput.extraMonth,1):mortgageInput.rateMonth;
+      const after=rows.find(item=>item.month===changeMonth);
+      const before=baseline.find(item=>item.month===changeMonth);
+      const difference=after&&before?after.due-before.due:0;
+      if(fewer>0) card.append(element('small',fewer+' cuotas menos'));
+      if(difference!==0) card.append(element('small',financeMoney(Math.abs(difference))+(difference<0?' menos':' más')+' al mes'));
+    }
+    card.onclick=()=>{
+      byId('financeSchedule').value=String(index);
+      updateFinanceSchedule();
+    };
+    return card;
   }));
-  byId('financeSaved').replaceChildren(new Option('Selecciona un escenario',''),
-    ...financeScenarios.flatMap((item,index)=>item.loan===selectedMortgage?[new Option(item.name,index)]:[]));
+  byId('financeComparisonDetails').hidden=!mortgageResults.length;
+  Array.from(byId('financeComparison').rows).forEach((row,index)=>{
+    const button=element('button',mortgageResults[index].name);
+    button.type='button';
+    button.onclick=()=>{
+      byId('financeSchedule').value=String(index);
+      updateFinanceSchedule();
+    };
+    row.cells[0].replaceChildren(button);
+  });
+  function setLegend(id,items) {
+    byId(id).replaceChildren(...items.map(([name,color])=>{
+      const item=element('span'), key=element('i',undefined,'key');
+      key.style.setProperty('--color',color);
+      item.append(key,name);
+      return item;
+    }));
+  }
+  setLegend('financeLegend',mortgageResults.map(({name},index)=>[name,financeColors[index]]));
+  setLegend('financeBreakdownLegend',mortgageResults.length?[['Capital','#007d71'],['Intereses','#8055b4']]:[]);
+  const months=[...new Set(mortgageResults.flatMap(result=>result.rows.map(row=>row.month)))].sort();
+  const oldBreakdown=byId('financeBreakdownMonth').value;
+  const changeMonth=mortgageInput?.extra?mortgageInput.extraMonth:mortgageInput?.rateMonth;
+  byId('financeBreakdownMonth').replaceChildren(...months.map(month=>new Option(formatMonth(month),month)));
+  if(months.includes(changeMonth)&&resultCount!==mortgageResults.length) byId('financeBreakdownMonth').value=changeMonth;
+  else if(months.includes(oldBreakdown)) byId('financeBreakdownMonth').value=oldBreakdown;
+  for(const id of ['financeChart','financeBreakdown']) {
+    const graph=byId(id);
+    graph.hidden=!mortgageResults.length;
+    graph.parentElement.querySelector('.tooltip')?.setAttribute('hidden','');
+  }
+  byId('financeSaved').replaceChildren(new Option('Selecciona una simulación',''),
+    ...financeScenarios.flatMap((item,index)=>item.loan===selectedMortgage&&item.active!==true?[new Option(item.name,index)]:[]));
   byId('financePlan').replaceChildren(new Option('Selecciona el gasto que ya recoge la hipoteca',''),
-    ...plans.flatMap((plan,index)=>plan.kind==='Gasto'&&!isVisaPlan(plan)&&/hipoteca|zizur|cizur|ferm[ií]n/i.test(plan.concept)?[new Option(plan.account+' · '+plan.concept,index)]:[]));
-  byId('saveFinanceScenario').disabled=!mortgageInput;
+    ...plans.flatMap((plan,index)=>plan.kind==='Gasto'&&!isVisaPlan(plan)&&!plan.financeExportId?.endsWith(':anticipo')&&/hipoteca|zizur|cizur|ferm[ií]n/i.test(plan.concept)?[new Option(plan.account+' · '+plan.concept,index)]:[]));
+  if([...byId('financePlan').options].some(option=>option.value===previousPlan)) byId('financePlan').value=previousPlan;
+  byId('financeAccount').replaceChildren(new Option('Selecciona la cuenta',''),...accounts.map(account=>new Option(account,account)));
+  if(accounts.includes(previousAccount)) byId('financeAccount').value=previousAccount;
   updateFinanceSchedule(true);
   drawMortgageChart();
 }
-byId('financeForm').onsubmit=event=>{
-  event.preventDefault();
-  const fields=event.currentTarget.elements;
-  const input={extra:Math.round(Number(fields.extra.value)*100),extraMonth:fields.extraMonth.value,
-    fee:Number(fields.fee.value),rate:fields.rate.value===''?null:Number(fields.rate.value),rateMonth:fields.rateMonth.value};
+function readFinanceForm() {
+  if(selectedMortgage===-1) {
+    const f=financeNewForm.elements;
+    const input={description:f.description.value.trim(),principal:Math.round(Number(f.principal.value)*100),
+      years:Number(f.years.value),rate:f.rate.value===''?NaN:Number(f.rate.value),firstMonth:f.firstMonth.value};
+    if(!validNewFinance(input)||input.firstMonth<=lastActual) throw Error('Indica el nombre, importe, plazo, TIN y un primer mes posterior al último cierre.');
+    return input;
+  }
+  const f=financeExistingForm.elements;
+  const input={extra:Math.round(Number(f.extra.value)*100),extraMonth:f.extraMonth.value,
+    fee:Number(f.fee.value),rate:f.rate.value===''?null:Number(f.rate.value),rateMonth:f.rateMonth.value};
+  if(!validFinanceInput(input)||(!input.extra&&input.rate===null)) throw Error('Introduce un anticipo o un nuevo tipo.');
+  return input;
+}
+function previewFinance(reportErrors) {
   try {
-    if(!validFinanceInput(input) || (!input.extra && input.rate===null)) throw Error('Introduce un anticipo o un nuevo tipo.');
-    mortgageSchedule(mortgageData[selectedMortgage],input);
-    if(input.extra) mortgageSchedule(mortgageData[selectedMortgage],input,true);
+    const input=readFinanceForm();
+    buildFinanceResults(input);
     mortgageInput=input;
-    drawFinancing();
-    byId('financeStatus').textContent='Comparación actualizada.';
     byId('financeApplyStatus').textContent='';
-  } catch(error) {byId('financeStatus').textContent=error.message;}
-};
-byId('financeForm').elements.fee.required=false;
-byId('financeForm').addEventListener('input',()=>{
-  const fields=byId('financeForm').elements;
-  fields.fee.required=Number(fields.extra.value)>0;
-});
+    byId('financeStatus').textContent=financeInputIsSaved()?'Simulación guardada.':'Simulación sin guardar.';
+    drawFinancing();
+  } catch(error) {
+    mortgageInput=null;
+    drawFinancing();
+    byId('financeStatus').textContent=reportErrors?error.message:'';
+  }
+}
+clearFinanceInput();
+for(const form of [financeExistingForm,financeNewForm]) {
+  form.noValidate=true;
+  form.onsubmit=event=>{event.preventDefault();previewFinance(true);};
+  form.addEventListener('change',()=>previewFinance(false));
+}
+byId('discardFinance').onclick=()=>{clearFinanceInput();drawFinancing();};
 byId('financeSchedule').onchange=()=>updateFinanceSchedule();
 byId('financeYear').onchange=()=>updateFinanceSchedule();
+byId('financeBreakdownMonth').onchange=drawFinanceBreakdown;
+function storeFinanceRecords(updated) {
+  localStorage.setItem(financeStorageKey,JSON.stringify(updated));
+  financeScenarios=updated;
+}
 byId('saveFinanceScenario').onclick=()=>{
-  const name=window.prompt('Nombre del escenario')?.trim();
-  if(!name||!mortgageInput) return;
-  const updated=[...financeScenarios,{loan:selectedMortgage,name,input:mortgageInput}];
+  if(!mortgageInput) return;
+  const name=window.prompt('Nombre de la simulación',mortgageInput.description??'')?.trim();
+  if(!name) return;
   try {
-    localStorage.setItem(financeStorageKey,JSON.stringify(updated));
-    financeScenarios=updated;
+    storeFinanceRecords([...financeScenarios,{loan:selectedMortgage,name,input:mortgageInput}]);
+    byId('financeStatus').textContent='Simulación guardada.';
     drawFinancing();
-    byId('financeStatus').textContent='Escenario guardado.';
-  } catch {byId('financeStatus').textContent='No se pudo guardar el escenario.';}
+  } catch {byId('financeStatus').textContent='No se pudo guardar la simulación.';}
 };
 byId('financeSaved').onchange=()=>{
-  if(byId('financeSaved').value==='') return;
-  const item=financeScenarios[Number(byId('financeSaved').value)];
+  const selection=byId('financeSaved').value;
+  if(selection==='') return;
+  const item=financeScenarios[Number(selection)];
+  if(!item||item.loan!==selectedMortgage) return;
   mortgageInput=item.input;
-  const fields=byId('financeForm').elements;
-  for(const [key,value] of Object.entries(item.input)) fields[key].value=key==='extra'?value/100:value??'';
-  fields.fee.required=item.input.extra>0;
-  drawFinancing();
-  byId('financeStatus').textContent='Escenario cargado: '+item.name;
+  const fields=(selectedMortgage===-1?financeNewForm:financeExistingForm).elements;
+  for(const [key,value] of Object.entries(item.input)) fields[key].value=['extra','principal'].includes(key)?value/100:value??'';
+  try {
+    drawFinancing();
+    byId('financeStatus').textContent='Simulación cargada: '+item.name;
+  } catch(error) {
+    clearFinanceInput();
+    drawFinancing();
+    byId('financeStatus').textContent=error.message;
+  }
+};
+byId('validateFinance').onclick=()=>{
+  const result=effectiveFinanceResult();
+  if(selectedMortgage===-1||!mortgageInput||!result||result.reduceTerm===undefined) return;
+  const dates=[...(mortgageInput.extra?[mortgageInput.extraMonth]:[]),...(mortgageInput.rate!==null?[mortgageInput.rateMonth]:[])].sort();
+  if(dates.some(month=>month<=lastActual)) {
+    byId('financeStatus').textContent='Selecciona fechas posteriores al último mes real cerrado.';
+    return;
+  }
+  if(!window.confirm('¿Aplicar «'+result.name+'» a '+mortgageData[selectedMortgage].name+' desde '+formatMonth(dates[0])+'? Los meses cerrados conservarán sus datos.')) return;
+  try {
+    storeFinanceRecords([...financeScenarios,{loan:selectedMortgage,name:result.name,input:mortgageInput,active:true,reduceTerm:result.reduceTerm}]);
+    clearFinanceInput();
+    drawFinancing();
+    byId('financeStatus').textContent='Cambios validados en Financiación. Puedes exportarlos a Planificación.';
+  } catch {byId('financeStatus').textContent='No se pudieron guardar los cambios.';}
 };
 byId('applyFinancePlan').onclick=()=>{
   const status=byId('financeApplyStatus');
-  const selection=byId('financePlan').value;
-  if(selection==='') {status.textContent='Selecciona la partida de hipoteca que quieres actualizar.';return;}
-  if(drafts.size||visaDrafts.size||recurrenceDrafts.size||detailDrafts.size) {status.textContent='Guarda primero los cambios pendientes de Planificación.';return;}
-  const index=Number(selection);
-  const plan=plans[index];
-  if(!plan || plan.kind!=='Gasto'||isVisaPlan(plan)) return;
-  const result=mortgageResults[Number(byId('financeSchedule').value)];
-  const editable=forecastMonths.filter(month=>month>lastActual&&month>=mortgageFirstMonth).sort();
-  if(!editable.length) {status.textContent='No hay meses futuros en la planificación actual.';return;}
-  const extra=result.rows.find(row=>row.extra);
-  if(extra&&!editable.includes(extra.month)) {status.textContent='El anticipo queda fuera de los meses futuros de la planificación.';return;}
-  if(!window.confirm('¿Actualizar «'+plan.concept+'» con «'+result.name+'» desde '+formatMonth(editable[0])+' hasta '+formatMonth(editable.at(-1))+'? Se actualizarán las cuotas de esa partida y se incluirá el anticipo con la comisión en su mes.')) return;
-  const schedule=new Map(result.rows.map(row=>[row.month,row]));
-  const amounts={...plan.amounts};
-  for(const month of editable) {
-    const row=schedule.get(month);
-    amounts[month]=row ? row.due+row.extra+row.fee : 0;
+  const result=effectiveFinanceResult();
+  const newLoan=selectedMortgage===-1;
+  if(!result||byId('applyFinancePlan').disabled) return;
+  if(drafts.size||visaDrafts.size||recurrenceDrafts.size||detailDrafts.size) {
+    status.textContent='Guarda primero los cambios pendientes de Planificación.';return;
   }
-  const {recurrence,...details}=plan;
-  const updated=plans.map((item,i)=>i===index?{...details,amounts}:item);
-  status.textContent=savePlans(updated,forecastMonths)?'Planificación actualizada. Los importes se han guardado hasta '+formatMonth(editable.at(-1))+'.':'No se pudieron guardar los cambios.';
+  const selection=byId('financePlan').value;
+  const existing=newLoan?null:selection===''?null:plans[Number(selection)];
+  if(!newLoan&&(!existing||existing.kind!=='Gasto'||isVisaPlan(existing))) {
+    status.textContent='Selecciona la partida de hipoteca que quieres actualizar.';return;
+  }
+  const first=result.rows[0].month;
+  const last=result.rows.at(-1).month;
+  const editable=forecastMonths.filter(month=>month>lastActual&&month>=first&&(!newLoan||month<=last)).sort();
+  const scheduledMonths=new Set(result.rows.map(row=>row.month));
+  if(!editable.some(month=>scheduledMonths.has(month))) {status.textContent='No hay cuotas de este escenario dentro del horizonte de Planificación.';return;}
+  const extras=result.rows.filter(row=>row.extra&&row.month>lastActual);
+  if(extras.some(row=>!editable.includes(row.month))) {status.textContent='Hay un anticipo fuera de los meses futuros de Planificación.';return;}
+  const account=existing?.account??byId('financeAccount').value;
+  if(!accounts.includes(account)) {status.textContent='Selecciona la cuenta para las cuotas.';return;}
+  const concept=existing?.concept??mortgageInput.description;
+  const sourceTag=existing?.financeExportId?.startsWith('finance:hipoteca:'+selectedMortgage+':')?existing.financeExportId:newLoan?'finance:nuevo:'+account+':'+concept.toLocaleLowerCase('es'):'finance:hipoteca:'+selectedMortgage+':'+account+':'+concept.toLocaleLowerCase('es');
+  const reused=newLoan?plans.find(plan=>plan.financeExportId===sourceTag):existing;
+  const ending=editable.at(-1);
+  const schedule=new Map(result.rows.map(row=>[row.month,row]));
+  const periods=[];
+  for(const month of editable) {
+    const due=schedule.get(month)?.due??0;
+    const previous=periods.at(-1);
+    if(previous?.due===due&&financeMonthOffset(previous.end,1)===month) previous.end=month;
+    else periods.push({start:month,end:month,due});
+  }
+  const ordinary=periods.slice(0,5).map(({start,end,due})=>
+    formatMonth(start)+(start===end?'':' – '+formatMonth(end))+' · '+financeMoney(due));
+  if(periods.length>5) ordinary.push('y '+(periods.length-5)+' tramos más');
+  const preview=[
+    'Cuenta: '+account,'Concepto: '+concept,'Cuotas ordinarias: '+ordinary.join(' / '),
+    ending<last?'Vencimiento de la simulación: '+formatMonth(last)+'. Se exporta hasta el final de la planificación actual.':'',
+    extras.length?'Pago extraordinario: '+extras.map(row=>formatMonth(row.month)+' · '+financeMoney(row.extra+row.fee)).join(' / '):''
+  ].filter(Boolean).join('\n');
+  if(!window.confirm('¿'+(reused?'Actualizar':'Añadir')+' las cuotas de «'+result.name+'»?'+'\n\n'+preview)) return;
+  const amounts={...reused?.amounts};
+  if(newLoan) {
+    for(const month of forecastMonths) if(month>lastActual) delete amounts[month];
+  }
+  for(const month of editable) amounts[month]=schedule.get(month)?.due??0;
+  const {recurrence,...prior}=reused??{};
+  const regular={account,kind:'Gasto',concept,category:'Vivienda',subcategory:'Hipoteca',visa:false,...prior,amounts,financeExportId:sourceTag};
+  const extraId=sourceTag+':anticipo';
+  const extraPlan=plans.find(plan=>plan.financeExportId===extraId);
+  const extraAmounts=Object.fromEntries(Object.entries(extraPlan?.amounts??{}).filter(([month])=>month<=lastActual));
+  for(const row of extras) extraAmounts[row.month]=row.extra+row.fee;
+  const updated=plans.filter(plan=>plan!==extraPlan).map(plan=>plan===reused?regular:plan);
+  if(!reused) updated.push(regular);
+  if(Object.keys(extraAmounts).length) updated.push({account,kind:'Gasto',concept:concept+' · Amortización anticipada',
+    category:regular.category,subcategory:regular.subcategory,visa:false,amounts:extraAmounts,financeExportId:extraId});
+  if(savePlans(updated,forecastMonths)) {
+    drawFinancing();
+    status.textContent='Exportación guardada hasta '+formatMonth(ending)+'.';
+  } else status.textContent='No se pudieron guardar los cambios.';
 };
 byId('navFinance').onclick=()=>{
   for(const id of ['dashboard','planner','importer']) byId(id).hidden=true;
